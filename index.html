@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Imuniza SP GO — Vendas, Serviços e Gestão</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
       --bg-base: #0B0D10;
@@ -18,48 +16,626 @@
       --orange: #EA580C;
       --teal: #0F766E;
       --teal-bright: #14B8A6;
-      --border-subtle: rgba(212, 175, 55, 0.22);
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --border-subtle: rgba(212, 175, 55, 0.28);
     }
+
+    * { box-sizing: border-box; }
+
     body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       background-color: var(--bg-base);
-      color: #F3F4F6;
+      color: var(--text-main);
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
     }
-    .brand-border {
-      border: 1px solid var(--border-subtle);
+
+    .hidden { display: none !important; }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(18, 21, 27, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.32);
     }
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 48%, #D97706 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+
+    .logo-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      border: 2px solid var(--gold);
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #FBBF24;
+    }
+
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: rgba(15, 118, 110, 0.4);
+      color: #5EEAD4;
+      border: 1px solid rgba(20, 184, 166, 0.4);
+    }
+
+    .brand-sub { font-size: 12px; color: var(--text-muted); margin: 2px 0 0; }
+
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
     .btn-gold {
       background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
       color: #0B0D10;
       font-weight: 700;
+      border: none;
+      cursor: pointer;
     }
-    .btn-gold:hover {
-      filter: brightness(1.08);
+
+    .btn-gold:hover { filter: brightness(1.08); }
+
+    .btn-secondary {
+      background: #1E242E;
+      color: #FDE68A;
+      font-weight: 600;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      cursor: pointer;
     }
+
+    .btn-secondary:hover { background: #272F3C; }
+
     .btn-teal {
       background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
       color: #ECFDF5;
+      font-weight: 700;
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      cursor: pointer;
+    }
+
+    .btn-teal:hover { filter: brightness(1.1); }
+
+    .nav-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .main-wrap {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+
+    .stock-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stock-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #FBBF24;
+    }
+
+    .stock-kpis {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: #D1D5DB;
+    }
+
+    .kpi-val-green { color: #34D399; font-weight: 800; }
+    .kpi-val-amber { color: #FCD34D; font-weight: 800; }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: #9CA3AF;
+      text-decoration: underline;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .link-btn:hover { color: #FCD34D; }
+
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .stock-chip {
+      background: var(--bg-card);
+      border: 1px solid #262D3A;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stock-chip.low { border-color: rgba(245, 158, 11, 0.45); }
+    .stock-chip-name { font-size: 12px; font-weight: 700; color: #FFFFFF; }
+    .stock-chip-sub { font-size: 11px; color: var(--text-muted); }
+
+    .stock-pill {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      background: rgba(15, 118, 110, 0.25);
+      color: #5EEAD4;
+    }
+
+    .stock-pill.low {
+      background: rgba(245, 158, 11, 0.2);
+      color: #FCD34D;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .stock-pill.zero {
+      background: rgba(244, 63, 94, 0.2);
+      color: #FDA4AF;
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    .vendas-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .vendas-layout { grid-template-columns: 1fr; }
+    }
+
+    .col-stack { display: flex; flex-direction: column; gap: 20px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title { font-size: 17px; font-weight: 800; color: #FCD34D; margin: 0; }
+    .section-title.teal { color: #2DD4BF; }
+    .section-desc { font-size: 12px; color: var(--text-muted); margin: 3px 0 0; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #0B0D10;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      gap: 4px;
+    }
+
+    .mode-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      font-size: 12px;
+      cursor: pointer;
+      background: transparent;
+      color: #D1D5DB;
+      font-weight: 600;
+    }
+
+    .mode-btn.active-amber { background: #F59E0B; color: #0B0D10; font-weight: 800; }
+    .mode-btn.active-teal { background: #14B8A6; color: #0B0D10; font-weight: 800; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid #252C38;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-card:hover { border-color: rgba(212, 175, 55, 0.5); }
+
+    .prod-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+
+    .size-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #0B0D10;
+      color: #FCD34D;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .prod-name { font-size: 14px; font-weight: 800; color: #FFFFFF; margin: 6px 0 2px; }
+    .prod-prices { font-size: 11px; color: var(--text-muted); }
+    .prod-stock { font-size: 12px; font-weight: 700; color: #5EEAD4; white-space: nowrap; }
+    .prod-stock.zero { color: #FB7185; }
+
+    .prod-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .prod-active-price { font-size: 16px; font-weight: 900; color: #FBBF24; }
+    .btn-add-prod { padding: 7px 12px; border-radius: 8px; font-size: 12px; }
+
+    .btn-add-prod:disabled {
+      background: #1F2937;
+      color: #6B7280;
+      cursor: not-allowed;
+      filter: none;
+    }
+
+    .eval-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(245, 158, 11, 0.15);
+      color: #FCD34D;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(15, 118, 110, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      color: inherit;
+    }
+
+    .service-card:hover { background: var(--bg-elevated); border-color: #14B8A6; }
+    .service-title { font-size: 14px; font-weight: 800; color: #FFFFFF; }
+    .service-detail { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+    .service-footer { display: flex; align-items: center; justify-content: space-between; }
+    .service-price { font-size: 14px; font-weight: 900; color: #2DD4BF; }
+    .service-cta { font-size: 11px; font-weight: 700; color: #FCD34D; }
+
+    .guarantees-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .guarantee-box {
+      border-radius: 12px;
+      padding: 12px;
+      background: rgba(15, 118, 110, 0.2);
       border: 1px solid rgba(20, 184, 166, 0.4);
     }
-    .btn-teal:hover {
-      filter: brightness(1.1);
+
+    .guarantee-box.pets {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(251, 191, 36, 0.35);
     }
-    .scroll-thin::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    .guarantee-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #5EEAD4;
+      margin-bottom: 4px;
     }
-    .scroll-thin::-webkit-scrollbar-track {
-      background: #12151B;
+
+    .guarantee-box.pets .guarantee-title { color: #FCD34D; }
+    .guarantee-text { font-size: 12px; color: #E5E7EB; margin: 0; }
+
+    .cart-sticky { position: sticky; top: 76px; }
+
+    .cart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #232A36;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .scroll-thin::-webkit-scrollbar-thumb {
-      background: #2D3544;
-      border-radius: 9999px;
+
+    .cart-title { margin: 0; font-size: 16px; font-weight: 800; color: #FFFFFF; }
+    .clear-btn { background: none; border: none; color: #FB7185; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 540px) { .form-row-2 { grid-template-columns: 1fr; } }
+
+    .field-label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+
+    .field-input, .field-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #0B0D10;
+      border: 1px solid #374151;
+      color: #FFFFFF;
+      font-size: 12px;
     }
+
+    .field-input:focus, .field-select:focus { outline: none; border-color: #FBBF24; }
+
+    .eval-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #FDE68A;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 28px 12px;
+      font-size: 12px;
+      color: #6B7280;
+      border: 1px dashed #252C38;
+      border-radius: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid #252C38;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .cart-item-name { font-size: 12px; font-weight: 700; color: #FFFFFF; }
+    .cart-item-sub { font-size: 11px; color: var(--text-muted); }
+    .qty-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #374151;
+      background: #0B0D10;
+      color: #E5E7EB;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-num { width: 20px; text-align: center; font-size: 12px; font-weight: 800; }
+
+    .cart-summary { border-top: 1px solid #232A36; padding-top: 10px; margin-bottom: 12px; }
+
+    .summary-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .summary-total-val { color: #34D399; }
+    .btn-finalize { width: 100%; padding: 12px; border-radius: 12px; font-size: 13px; letter-spacing: 0.02em; }
+
+    .recent-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid #232A36; }
+
+    .recent-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .recent-list { display: flex; flex-direction: column; gap: 6px; max-height: 170px; overflow-y: auto; font-size: 12px; }
+
+    .recent-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid #222834;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .kpi-cards-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .kpi-card-label { font-size: 12px; color: var(--text-muted); }
+    .kpi-card-val { font-size: 20px; font-weight: 900; margin-top: 4px; }
+
+    .gestao-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+    table.data-table th { padding: 8px; border-bottom: 1px solid #252C38; color: var(--text-muted); }
+    table.data-table td { padding: 8px; border-bottom: 1px solid rgba(37, 44, 56, 0.65); }
+
+    .adj-btn {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #374151;
+      background: #1F2937;
+      color: #F3F4F6;
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    .exp-list { display: flex; flex-direction: column; gap: 6px; max-height: 190px; overflow-y: auto; margin-top: 10px; font-size: 12px; }
+
+    .exp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid #252C38;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .del-btn { background: none; border: none; color: #FB7185; font-weight: 700; cursor: pointer; font-size: 12px; }
+
+    .toast-box {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 60;
+      max-width: 360px;
+      background: #171B22;
+      color: #FDE68A;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .toast-box.error { color: #FECDD3; border-color: rgba(244, 63, 94, 0.65); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .receipt-pre {
+      white-space: pre-wrap;
+      background: #0B0D10;
+      border: 1px solid #252C38;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #E5E7EB;
+      max-height: 320px;
+      overflow-y: auto;
+      margin: 12px 0;
+    }
+
     @media print {
       .no-print { display: none !important; }
       body { background: #FFFFFF !important; color: #111827 !important; }
@@ -67,14 +643,13 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- TOP HEADER -->
-  <header class="no-print sticky top-0 z-30 bg-[#12151B]/95 backdrop-blur border-b border-[#D4AF37]/30">
-    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <button onclick="openLogoModal()" title="Ampliar emblema da Imuniza SP GO" class="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[#D4AF37] shadow-lg shadow-amber-950/50 flex-shrink-0 bg-black flex items-center justify-center">
-          <svg viewBox="0 0 120 120" class="w-11 h-11">
+  <header class="top-header no-print">
+    <div class="header-inner">
+      <div class="brand-group">
+        <button type="button" class="logo-btn" data-action="open-logo" title="Ampliar emblema da Imuniza SP GO">
+          <svg viewBox="0 0 120 120" width="42" height="42" aria-hidden="true">
             <circle cx="60" cy="60" r="56" fill="#0B0D10" stroke="#D4AF37" stroke-width="4"/>
             <path d="M60 14 L88 24 L84 54 C82 70 72 80 60 88 C48 80 38 70 36 54 L32 24 Z" fill="#181C24" stroke="#F59E0B" stroke-width="3"/>
             <circle cx="60" cy="48" r="16" fill="none" stroke="#EF4444" stroke-width="3.5"/>
@@ -85,111 +660,86 @@
           </svg>
         </button>
         <div>
-          <div class="flex items-center gap-2">
-            <span class="text-lg sm:text-xl font-black tracking-wide gold-gradient-text">IMUNIZA SP GO</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#0F766E]/40 text-[#5EEAD4] border border-[#14B8A6]/40 font-semibold">
-              NÓS TEMOS A SOLUÇÃO
-            </span>
+          <div class="brand-title-row">
+            <span class="brand-title">IMUNIZA SP GO</span>
+            <span class="brand-badge">NÓS TEMOS A SOLUÇÃO</span>
           </div>
-          <p class="text-xs text-gray-400">Imunizadora de Ambientes • PDV Rápido (Baixa Imediata de Estoque)</p>
+          <p class="brand-sub">Imunizadora de Ambientes • PDV Rápido (Baixa Imediata de Estoque)</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="btnTelaVendas" onclick="switchView('vendas')" class="px-3.5 py-2 rounded-lg text-sm font-bold transition flex items-center gap-2 btn-gold">
-          <i class="fa-solid fa-cash-register"></i>
+      <div class="nav-actions">
+        <button type="button" id="btnTelaVendas" class="nav-btn btn-gold" data-action="switch-view" data-view="vendas">
           <span>Vendas e Serviços</span>
         </button>
-        <button id="btnTelaGestao" onclick="switchView('gestao')" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-[#1E242E] text-amber-200 border border-[#D4AF37]/30 hover:bg-[#272F3C]">
-          <i class="fa-solid fa-sliders"></i>
-          <span>Estoque, Insumos & Gastos</span>
+        <button type="button" id="btnTelaGestao" class="nav-btn btn-secondary" data-action="switch-view" data-view="gestao">
+          <span>Estoque, Insumos &amp; Gastos</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
+  <div id="statusToast" role="status" aria-live="polite" class="toast-box hidden no-print"></div>
 
-    <!-- LIVE STOCK BAR -->
-    <section class="no-print bg-[#12151B] brand-border rounded-xl p-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-        <span class="text-xs uppercase tracking-wider font-bold text-amber-400 flex items-center gap-1.5">
-          <i class="fa-solid fa-boxes-stacked"></i> Estoque Atual (Abate Automático na Venda)
-        </span>
-        <div class="flex items-center gap-3 text-xs text-gray-300">
-          <span>Vendas do Dia: <strong id="kpiVendasHoje" class="text-emerald-400">R$ 0,00</strong></span>
-          <span>Operações: <strong id="kpiQtdVendas" class="text-amber-300">0</strong></span>
-          <button onclick="resetDemoData()" title="Restaurar dados iniciais" class="text-gray-400 hover:text-amber-300 underline text-[11px]">
-            Restaurar padrão
-          </button>
+  <main class="main-wrap">
+
+    <section class="card-box no-print">
+      <div class="stock-header">
+        <span class="stock-label">Estoque Atual (Abate Automático na Venda)</span>
+        <div class="stock-kpis">
+          <span>Vendas do Dia: <strong id="kpiVendasHoje" class="kpi-val-green">R$ 0,00</strong></span>
+          <span>Operações: <strong id="kpiQtdVendas" class="kpi-val-amber">0</strong></span>
+          <button type="button" class="link-btn" data-action="reset-demo">Restaurar padrão</button>
         </div>
       </div>
-      <div id="liveStockStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
+      <div id="liveStockStrip" class="stock-grid"></div>
     </section>
 
-    <!-- TELA 1: VENDAS E SERVIÇOS -->
-    <section id="viewVendas" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <section id="viewVendas" class="vendas-layout">
 
-      <!-- CATÁLOGO DE PRODUTOS E SERVIÇOS -->
-      <div class="lg:col-span-7 space-y-5">
+      <div class="col-stack">
 
-        <!-- PRODUTOS -->
-        <div class="bg-[#12151B] brand-border rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="card-box">
+          <div class="section-head">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-amber-300 flex items-center gap-2">
-                <i class="fa-solid fa-spray-can-sparkles text-amber-400"></i>
-                Venda de Produtos (3 Tamanhos + Insumos)
-              </h2>
-              <p class="text-xs text-gray-400">Clique para adicionar ao carrinho — abate direto do estoque ao finalizar.</p>
+              <h2 class="section-title">Venda de Produtos (3 Tamanhos + Insumos)</h2>
+              <p class="section-desc">Clique para adicionar ao resumo — abate direto do estoque ao finalizar.</p>
             </div>
 
-            <div class="inline-flex rounded-lg bg-[#0B0D10] p-1 border border-[#D4AF37]/30 text-xs">
-              <button id="tabSugerida" onclick="setPriceMode('sugerida')" class="px-3 py-1.5 rounded-md font-bold bg-amber-500 text-gray-950 transition">
+            <div class="mode-switch">
+              <button type="button" id="tabSugerida" class="mode-btn active-amber" data-action="set-price-mode" data-mode="sugerida">
                 Venda Sugerida
               </button>
-              <button id="tabRevenda" onclick="setPriceMode('revenda')" class="px-3 py-1.5 rounded-md font-semibold text-gray-300 hover:text-white transition">
+              <button type="button" id="tabRevenda" class="mode-btn" data-action="set-price-mode" data-mode="revenda">
                 Revenda / Consignação
               </button>
             </div>
           </div>
 
-          <div id="productCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="productCardsGrid" class="products-grid"></div>
         </div>
 
-        <!-- PRESTAÇÃO DE SERVIÇOS -->
-        <div class="bg-[#12151B] brand-border rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="card-box">
+          <div class="section-head">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#2DD4BF] flex items-center gap-2">
-                <i class="fa-solid fa-shield-virus text-[#14B8A6]"></i>
-                Prestação de Serviços — Dedetização Geral
-              </h2>
-              <p class="text-xs text-gray-400">Selecione o pacote do imóvel para lançar no atendimento atual.</p>
+              <h2 class="section-title teal">Prestação de Serviços — Dedetização Geral</h2>
+              <p class="section-desc">Selecione o pacote do imóvel para lançar no atendimento atual.</p>
             </div>
-            <span class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30 font-semibold">
-              🔍 Valores sujeitos à avaliação
-            </span>
+            <span class="eval-pill">Valores sujeitos à avaliação</span>
           </div>
 
-          <div id="servicePackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+          <div id="servicePackagesGrid" class="services-grid"></div>
 
-          <!-- GARANTIA TOTAL & PET SAFE -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div class="rounded-xl bg-[#0F766E]/20 border border-[#14B8A6]/40 p-3">
-              <div class="text-xs font-extrabold text-[#5EEAD4] uppercase tracking-wide flex items-center gap-1.5">
-                <i class="fa-solid fa-shield-halved"></i> 🛡️ Garantia Total
-              </div>
-              <p class="text-xs text-gray-200 mt-1 leading-relaxed">
-                ✅ Reaplicação gratuita em <strong>15 dias</strong> caso haja necessidade ou <strong>100% do valor estornado</strong> se não ficar satisfeito.
+          <div class="guarantees-grid">
+            <div class="guarantee-box">
+              <div class="guarantee-title">Garantia Total</div>
+              <p class="guarantee-text">
+                Reaplicação gratuita em <strong>15 dias</strong> caso haja necessidade ou <strong>100% do valor estornado</strong> se não ficar satisfeito.
               </p>
             </div>
-            <div class="rounded-xl bg-amber-500/10 border border-amber-400/35 p-3 flex flex-col justify-between">
-              <div class="text-xs font-extrabold text-amber-300 uppercase tracking-wide flex items-center gap-1.5">
-                <i class="fa-solid fa-paw"></i> 🐾 Produto Seguro para Pets
-              </div>
-              <p class="text-xs text-gray-200 mt-1 leading-relaxed">
+            <div class="guarantee-box pets">
+              <div class="guarantee-title">Produto Seguro para Pets</div>
+              <p class="guarantee-text">
                 Formulações aplicadas com segurança ambiental e orientação pós-aplicação para residências com animais.
               </p>
             </div>
@@ -197,26 +747,20 @@
         </div>
       </div>
 
-      <!-- CARRINHO / LANÇAMENTO RÁPIDO -->
-      <div class="lg:col-span-5 bg-[#12151B] brand-border rounded-2xl p-4 sm:p-5 space-y-4 sticky top-20">
-        <div class="flex items-center justify-between border-b border-gray-800 pb-3">
-          <h2 class="text-base font-extrabold text-white flex items-center gap-2">
-            <i class="fa-solid fa-receipt text-amber-400"></i>
-            Resumo da Venda / Serviço
-          </h2>
-          <button onclick="clearCart()" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">
-            Limpar
-          </button>
+      <div class="card-box cart-sticky">
+        <div class="cart-head">
+          <h2 class="cart-title">Resumo da Venda / Serviço</h2>
+          <button type="button" class="clear-btn" data-action="clear-cart">Limpar</button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="form-row-2">
           <div>
-            <label class="block text-[11px] text-gray-400 mb-1">Cliente / Parceiro</label>
-            <input id="saleClient" type="text" placeholder="Ex: João / Condomínio" class="w-full rounded-lg bg-[#0B0D10] border border-gray-700 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none" />
+            <label for="saleClient" class="field-label">Cliente / Parceiro</label>
+            <input id="saleClient" type="text" placeholder="Ex: João / Condomínio" class="field-input" />
           </div>
           <div>
-            <label class="block text-[11px] text-gray-400 mb-1">Pagamento</label>
-            <select id="salePayment" class="w-full rounded-lg bg-[#0B0D10] border border-gray-700 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none">
+            <label for="salePayment" class="field-label">Pagamento</label>
+            <select id="salePayment" class="field-select">
               <option value="PIX">PIX</option>
               <option value="Dinheiro">Dinheiro</option>
               <option value="Cartão">Cartão</option>
@@ -225,88 +769,80 @@
           </div>
         </div>
 
-        <label class="flex items-center gap-2 text-xs text-amber-200 bg-amber-500/10 border border-amber-500/25 rounded-lg px-3 py-2 cursor-pointer">
-          <input id="saleSubjectEval" type="checkbox" class="rounded accent-amber-500" />
-          <span>🔍 Marcar orçamento/atendimento como <strong>sujeito à avaliação</strong></span>
+        <label class="eval-check-row">
+          <input id="saleSubjectEval" type="checkbox" />
+          <span>Marcar orçamento/atendimento como <strong>sujeito à avaliação</strong></span>
         </label>
 
-        <div id="cartItemsContainer" class="space-y-2 max-h-72 overflow-y-auto scroll-thin pr-1">
-          <div class="text-center py-8 text-gray-500 text-xs border border-dashed border-gray-800 rounded-xl">
+        <div id="cartItemsContainer" class="cart-items">
+          <div class="cart-empty">
             Nenhum item adicionado ainda.<br/>Selecione um produto ou pacote de serviço ao lado.
           </div>
         </div>
 
-        <div class="border-t border-gray-800 pt-3 space-y-1.5 text-sm">
-          <div class="flex justify-between text-gray-400 text-xs">
+        <div class="cart-summary">
+          <div class="summary-meta">
             <span>Tabela aplicada:</span>
-            <strong id="cartModeLabel" class="text-amber-300">Venda Sugerida</strong>
+            <strong id="cartModeLabel" style="color:#FCD34D;">Venda Sugerida</strong>
           </div>
-          <div class="flex justify-between text-lg font-black text-white pt-1">
+          <div class="summary-total">
             <span>Total</span>
-            <span id="cartTotalValue" class="text-emerald-400">R$ 0,00</span>
+            <span id="cartTotalValue" class="summary-total-val">R$ 0,00</span>
           </div>
         </div>
 
-        <button onclick="finalizeSale()" class="w-full py-3 rounded-xl btn-gold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-amber-950/40">
-          <i class="fa-solid fa-check-circle"></i>
-          <span>FINALIZAR E ABATER ESTOQUE</span>
+        <button type="button" class="btn-gold btn-finalize" data-action="finalize-sale">
+          FINALIZAR E ABATER ESTOQUE
         </button>
 
-        <div class="pt-2 border-t border-gray-800">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-gray-400 uppercase">Últimos Lançamentos</span>
-            <button onclick="switchView('gestao')" class="text-[11px] text-amber-400 hover:underline">Ver relatório completo</button>
+        <div class="recent-box">
+          <div class="recent-head">
+            <span>Últimos Lançamentos</span>
+            <button type="button" class="link-btn" data-action="switch-view" data-view="gestao">Ver relatório completo</button>
           </div>
-          <div id="recentSalesList" class="space-y-1.5 max-h-40 overflow-y-auto scroll-thin text-xs"></div>
+          <div id="recentSalesList" class="recent-list"></div>
         </div>
       </div>
     </section>
 
-    <!-- TELA 2: ESTOQUE, INSUMOS, MATÉRIA-PRIMA E GASTOS GRÁFICA -->
-    <section id="viewGestao" class="hidden space-y-5">
+    <section id="viewGestao" class="col-stack hidden">
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-[#12151B] brand-border rounded-xl p-4">
-          <div class="text-xs text-gray-400">Faturamento Total (Vendas + Serviços)</div>
-          <div id="repFaturamento" class="text-xl font-black text-emerald-400 mt-1">R$ 0,00</div>
+      <div class="kpi-cards-4">
+        <div class="kpi-card">
+          <div class="kpi-card-label">Faturamento Total (Vendas + Serviços)</div>
+          <div id="repFaturamento" class="kpi-card-val kpi-val-green">R$ 0,00</div>
         </div>
-        <div class="bg-[#12151B] brand-border rounded-xl p-4">
-          <div class="text-xs text-gray-400">Matéria-Prima / Insumos</div>
-          <div id="repInsumos" class="text-xl font-black text-amber-400 mt-1">R$ 0,00</div>
+        <div class="kpi-card">
+          <div class="kpi-card-label">Matéria-Prima / Insumos</div>
+          <div id="repInsumos" class="kpi-card-val kpi-val-amber">R$ 0,00</div>
         </div>
-        <div class="bg-[#12151B] brand-border rounded-xl p-4">
-          <div class="text-xs text-gray-400">Gastos com Gráfica</div>
-          <div id="repGrafica" class="text-xl font-black text-orange-400 mt-1">R$ 0,00</div>
+        <div class="kpi-card">
+          <div class="kpi-card-label">Gastos com Gráfica</div>
+          <div id="repGrafica" class="kpi-card-val" style="color:#FB923C;">R$ 0,00</div>
         </div>
-        <div class="bg-[#12151B] brand-border rounded-xl p-4">
-          <div class="text-xs text-gray-400">Saldo Operacional (Receitas - Gastos)</div>
-          <div id="repSaldo" class="text-xl font-black text-white mt-1">R$ 0,00</div>
+        <div class="kpi-card">
+          <div class="kpi-card-label">Saldo Operacional (Receitas - Gastos)</div>
+          <div id="repSaldo" class="kpi-card-val kpi-val-green">R$ 0,00</div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 bg-[#12151B] brand-border rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-amber-300 flex items-center gap-2">
-              <i class="fa-solid fa-warehouse"></i> Controle de Estoque (Pequeno, Médio, Grande e Insumos)
-            </h3>
-          </div>
-          <div id="stockManagementTable" class="overflow-x-auto"></div>
+      <div class="gestao-grid-2">
+        <div class="card-box">
+          <h3 class="section-title" style="margin-bottom:12px;">Controle de Estoque (Pequeno, Médio, Grande e Insumos)</h3>
+          <div id="stockManagementTable" style="overflow-x:auto;"></div>
         </div>
 
-        <div class="lg:col-span-5 bg-[#12151B] brand-border rounded-2xl p-4 sm:p-5 space-y-3">
-          <h3 class="text-base font-extrabold text-[#2DD4BF] flex items-center gap-2">
-            <i class="fa-solid fa-plus-circle"></i> Cadastrar Produto
-          </h3>
-          <form onsubmit="addNewProduct(event)" class="space-y-2.5 text-xs">
+        <div class="card-box">
+          <h3 class="section-title teal" style="margin-bottom:12px;">Cadastrar Produto</h3>
+          <form id="formNewProduct" class="col-stack" style="gap:10px;">
             <div>
-              <label class="block text-gray-400 mb-1">Nome do Produto</label>
-              <input id="newProdName" required type="text" placeholder="Ex: Gel Inseticida 100g" class="w-full rounded-lg bg-[#0B0D10] border border-gray-700 px-3 py-2 text-white" />
+              <label for="newProdName" class="field-label">Nome do Produto</label>
+              <input id="newProdName" required type="text" placeholder="Ex: Gel Inseticida 100g" class="field-input" />
             </div>
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="form-row-2" style="margin-bottom:0;">
               <div>
-                <label class="block text-gray-400 mb-1">Tamanho / Tipo</label>
-                <select id="newProdSize" class="w-full rounded-lg bg-[#0B0D10] border border-gray-700 px-3 py-2 text-white">
+                <label for="newProdSize" class="field-label">Tamanho / Tipo</label>
+                <select id="newProdSize" class="field-select">
                   <option value="Pequeno">Pequeno</option>
                   <option value="Médio">Médio</option>
                   <option value="Grande">Grande</option>
@@ -314,113 +850,102 @@
                 </select>
               </div>
               <div>
-                <label class="block text-gray-400 mb-1">Estoque Inicial</label>
-                <input id="newProdStock" required type="number" min="0" value="10" class="w-full rounded-lg bg-[#0B0D10] border border-gray-700 px-3 py-2 text-white" />
+                <label for="newProdStock" class="field-label">Estoque Inicial</label>
+                <input id="newProdStock" required type="number" min="0" value="10" class="field-input" />
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="form-row-2" style="margin-bottom:0;">
               <div>
-                <label class="block text-gray-400 mb-1">Preço Revenda (R$)</label>
-                <input id="newProdRevenda" required type="number" step="0.01" min="0" placeholder="35.00" class="w-full rounded-lg bg-[#0B0D10] border border-gray-700 px-3 py-2 text-white" />
+                <label for="newProdRevenda" class="field-label">Preço Revenda (R$)</label>
+                <input id="newProdRevenda" required type="number" step="0.01" min="0" placeholder="35.00" class="field-input" />
               </div>
               <div>
-                <label class="block text-gray-400 mb-1">Preço Venda Sugerida (R$)</label>
-                <input id="newProdSugerida" required type="number" step="0.01" min="0" placeholder="60.00" class="w-full rounded-lg bg-[#0B0D10] border border-gray-700 px-3 py-2 text-white" />
+                <label for="newProdSugerida" class="field-label">Preço Venda Sugerida (R$)</label>
+                <input id="newProdSugerida" required type="number" step="0.01" min="0" placeholder="60.00" class="field-input" />
               </div>
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-lg btn-teal font-bold text-xs">
+            <button type="submit" class="btn-teal" style="padding:10px;border-radius:8px;font-size:12px;">
               + Salvar Produto no Estoque
             </button>
           </form>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="bg-[#12151B] brand-border rounded-2xl p-4 sm:p-5 space-y-4">
-          <div>
-            <h3 class="text-base font-extrabold text-amber-300 flex items-center gap-2">
-              <i class="fa-solid fa-flask-vial"></i> Matéria-Prima — Compra / Insumos
-            </h3>
-            <p class="text-xs text-gray-400">Detalhe livremente o produto/matéria-prima, quantidade e preço pago.</p>
-          </div>
+      <div class="gestao-grid-2">
+        <div class="card-box">
+          <h3 class="section-title">Matéria-Prima — Compra / Insumos</h3>
+          <p class="section-desc" style="margin-bottom:12px;">Detalhe livremente o produto/matéria-prima, quantidade e preço pago.</p>
 
-          <form onsubmit="addExpense(event, 'insumo')" class="space-y-2.5 text-xs">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div class="sm:col-span-2">
-                <label class="block text-gray-400 mb-1">Descrição Aberta do Produto / Matéria-Prima</label>
-                <input id="insumoDesc" required type="text" placeholder="Ex: Princípio ativo, solvente, frasco, isca raticida..." class="w-full rounded-lg bg-[#0B0D10] border border-gray-700 px-3 py-2 text-white" />
+          <form id="formInsumo" class="col-stack" style="gap:8px;">
+            <div class="form-row-2" style="margin-bottom:0;">
+              <div>
+                <label for="insumoDesc" class="field-label">Descrição do Produto / Matéria-Prima</label>
+                <input id="insumoDesc" required type="text" placeholder="Ex: Princípio ativo, solvente, frasco..." class="field-input" />
               </div>
               <div>
-                <label class="block text-gray-400 mb-1">Preço Total (R$)</label>
-                <input id="insumoPrice" required type="number" step="0.01" min="0.01" placeholder="120.00" class="w-full rounded-lg bg-[#0B0D10] border border-gray-700 px-3 py-2 text-white" />
+                <label for="insumoPrice" class="field-label">Preço Total (R$)</label>
+                <input id="insumoPrice" required type="number" step="0.01" min="0.01" placeholder="120.00" class="field-input" />
               </div>
             </div>
-            <div class="flex gap-2">
-              <input id="insumoNotes" type="text" placeholder="Fornecedor / observação (opcional)" class="flex-1 rounded-lg bg-[#0B0D10] border border-gray-700 px-3 py-2 text-white" />
-              <button type="submit" class="px-4 py-2 rounded-lg btn-gold text-xs whitespace-nowrap">
+            <div style="display:flex;gap:8px;">
+              <input id="insumoNotes" type="text" placeholder="Fornecedor / observação (opcional)" class="field-input" />
+              <button type="submit" class="btn-gold" style="padding:8px 14px;border-radius:8px;font-size:12px;white-space:nowrap;">
                 Lançar Insumo
               </button>
             </div>
           </form>
 
-          <div id="insumosList" class="space-y-1.5 max-h-48 overflow-y-auto scroll-thin text-xs"></div>
+          <div id="insumosList" class="exp-list"></div>
         </div>
 
-        <div class="bg-[#12151B] brand-border rounded-2xl p-4 sm:p-5 space-y-4">
-          <div>
-            <h3 class="text-base font-extrabold text-orange-400 flex items-center gap-2">
-              <i class="fa-solid fa-print"></i> Gastos com Gráfica
-            </h3>
-            <p class="text-xs text-gray-400">Detalhe rótulos, adesivos, panfletos, ordens de serviço, cartões etc.</p>
-          </div>
+        <div class="card-box">
+          <h3 class="section-title" style="color:#FB923C;">Gastos com Gráfica</h3>
+          <p class="section-desc" style="margin-bottom:12px;">Detalhe rótulos, adesivos, panfletos, ordens de serviço, cartões etc.</p>
 
-          <form onsubmit="addExpense(event, 'grafica')" class="space-y-2.5 text-xs">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div class="sm:col-span-2">
-                <label class="block text-gray-400 mb-1">Descrição Aberta do Material Gráfico</label>
-                <input id="graficaDesc" required type="text" placeholder="Ex: 500 rótulos adesivos 350ml/500ml/1L, panfletos..." class="w-full rounded-lg bg-[#0B0D10] border border-gray-700 px-3 py-2 text-white" />
+          <form id="formGrafica" class="col-stack" style="gap:8px;">
+            <div class="form-row-2" style="margin-bottom:0;">
+              <div>
+                <label for="graficaDesc" class="field-label">Descrição do Material Gráfico</label>
+                <input id="graficaDesc" required type="text" placeholder="Ex: 500 rótulos adesivos 350ml/500ml/1L..." class="field-input" />
               </div>
               <div>
-                <label class="block text-gray-400 mb-1">Preço Total (R$)</label>
-                <input id="graficaPrice" required type="number" step="0.01" min="0.01" placeholder="85.00" class="w-full rounded-lg bg-[#0B0D10] border border-gray-700 px-3 py-2 text-white" />
+                <label for="graficaPrice" class="field-label">Preço Total (R$)</label>
+                <input id="graficaPrice" required type="number" step="0.01" min="0.01" placeholder="85.00" class="field-input" />
               </div>
             </div>
-            <div class="flex gap-2">
-              <input id="graficaNotes" type="text" placeholder="Gráfica / tiragem / observação (opcional)" class="flex-1 rounded-lg bg-[#0B0D10] border border-gray-700 px-3 py-2 text-white" />
-              <button type="submit" class="px-4 py-2 rounded-lg btn-gold text-xs whitespace-nowrap">
+            <div style="display:flex;gap:8px;">
+              <input id="graficaNotes" type="text" placeholder="Gráfica / tiragem / observação (opcional)" class="field-input" />
+              <button type="submit" class="btn-gold" style="padding:8px 14px;border-radius:8px;font-size:12px;white-space:nowrap;">
                 Lançar Gráfica
               </button>
             </div>
           </form>
 
-          <div id="graficaList" class="space-y-1.5 max-h-48 overflow-y-auto scroll-thin text-xs"></div>
+          <div id="graficaList" class="exp-list"></div>
         </div>
       </div>
 
-      <div class="bg-[#12151B] brand-border rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-base font-extrabold text-white flex items-center gap-2">
-            <i class="fa-solid fa-file-invoice-dollar text-emerald-400"></i> Relatório Consolidado de Vendas e Serviços
-          </h3>
-          <div class="flex items-center gap-2">
-            <button onclick="exportCSV()" class="px-3 py-1.5 rounded-lg bg-[#1E242E] hover:bg-[#2A3241] text-xs font-semibold text-amber-300 border border-[#D4AF37]/30 flex items-center gap-1.5">
-              <i class="fa-solid fa-file-csv"></i> Exportar CSV
+      <div class="card-box">
+        <div class="section-head">
+          <h3 class="section-title" style="color:#FFFFFF;">Relatório Consolidado de Vendas e Serviços</h3>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-secondary" style="padding:6px 12px;border-radius:8px;font-size:12px;" data-action="export-csv">
+              Exportar CSV
             </button>
-            <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-[#1E242E] hover:bg-[#2A3241] text-xs font-semibold text-teal-300 border border-[#14B8A6]/30 flex items-center gap-1.5">
-              <i class="fa-solid fa-print"></i> Imprimir
+            <button type="button" class="btn-secondary" style="padding:6px 12px;border-radius:8px;font-size:12px;" data-action="print-doc">
+              Imprimir
             </button>
           </div>
         </div>
-        <div id="salesReportTable" class="overflow-x-auto"></div>
+        <div id="salesReportTable" style="overflow-x:auto;"></div>
       </div>
     </section>
   </main>
 
-  <!-- MODAL LOGO AMPLIADA -->
-  <div id="logoModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLogoModal()">
-    <div class="bg-[#12151B] brand-border rounded-2xl p-5 max-w-sm w-full text-center space-y-3" onclick="event.stopPropagation()">
-      <div class="w-44 h-44 mx-auto rounded-full overflow-hidden border-4 border-[#D4AF37] shadow-2xl bg-black flex items-center justify-center">
-        <svg viewBox="0 0 120 120" class="w-40 h-40">
+  <div id="logoModal" class="modal-backdrop hidden" data-action="close-logo">
+    <div id="logoModalCard" class="modal-card" style="max-width:340px;text-align:center;">
+      <div style="width:150px;height:150px;margin:0 auto 12px;border-radius:9999px;border:3px solid #D4AF37;background:#000;display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 120 120" width="136" height="136">
           <circle cx="60" cy="60" r="56" fill="#0B0D10" stroke="#D4AF37" stroke-width="4"/>
           <path d="M60 14 L88 24 L84 54 C82 70 72 80 60 88 C48 80 38 70 36 54 L32 24 Z" fill="#181C24" stroke="#F59E0B" stroke-width="3"/>
           <circle cx="60" cy="48" r="16" fill="none" stroke="#EF4444" stroke-width="3.5"/>
@@ -430,650 +955,768 @@
           <text x="60" y="105" text-anchor="middle" fill="#FBBF24" font-size="11" font-weight="900">IMUNIZA</text>
         </svg>
       </div>
-      <div class="text-lg font-black gold-gradient-text">IMUNIZA SP GO</div>
-      <div class="text-xs text-gray-400">Imunizadora de Ambientes • Nós Temos a Solução</div>
-      <button onclick="closeLogoModal()" class="px-4 py-1.5 rounded-lg bg-[#1E242E] text-xs font-bold text-gray-200">Fechar</button>
+      <div class="brand-title">IMUNIZA SP GO</div>
+      <div class="section-desc" style="margin-bottom:14px;">Imunizadora de Ambientes • Nós Temos a Solução</div>
+      <button type="button" class="btn-secondary" style="padding:7px 16px;border-radius:8px;font-size:12px;" data-action="close-logo">Fechar</button>
     </div>
   </div>
 
-  <!-- MODAL COMPROVANTE / RECIBO -->
-  <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#12151B] brand-border rounded-2xl p-5 max-w-md w-full space-y-4">
-      <div class="flex items-center justify-between border-b border-gray-800 pb-2.5">
-        <div class="flex items-center gap-2">
-          <span class="font-black gold-gradient-text">IMUNIZA SP GO</span>
-          <span class="text-[11px] text-gray-400">Comprovante</span>
+  <div id="receiptModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252C38;padding-bottom:10px;">
+        <div>
+          <strong class="brand-title" style="font-size:15px;">IMUNIZA SP GO</strong>
+          <span style="font-size:11px;color:#9CA3AF;margin-left:6px;">Comprovante</span>
         </div>
-        <button onclick="closeReceiptModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="link-btn" style="text-decoration:none;font-size:16px;" data-action="close-receipt">X</button>
       </div>
-      <pre id="receiptText" class="whitespace-pre-wrap text-xs bg-[#0B0D10] p-3.5 rounded-xl border border-gray-800 text-gray-200 font-mono leading-relaxed max-h-80 overflow-y-auto"></pre>
-      <div class="flex flex-wrap gap-2">
-        <button onclick="copyReceiptWhatsApp()" class="flex-1 py-2 rounded-lg btn-teal text-xs font-bold flex items-center justify-center gap-1.5">
-          <i class="fa-brands fa-whatsapp"></i> Copiar p/ WhatsApp
+      <pre id="receiptText" class="receipt-pre"></pre>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn-teal" style="flex:1;padding:9px 12px;border-radius:8px;font-size:12px;" data-action="copy-receipt">
+          Copiar p/ WhatsApp
         </button>
-        <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-[#1E242E] hover:bg-[#2A3241] text-xs font-bold text-amber-300 border border-[#D4AF37]/30 flex items-center gap-1.5">
-          <i class="fa-solid fa-print"></i> Imprimir
+        <button type="button" class="btn-secondary" style="padding:9px 14px;border-radius:8px;font-size:12px;" data-action="print-doc">
+          Imprimir
         </button>
       </div>
     </div>
   </div>
 
-  <!-- PRINT AREA -->
   <div id="printArea" class="hidden"></div>
 
   <script>
-    const STORAGE_KEY = "imuniza_sp_go_v1";
+    (function () {
+      const STORAGE_KEY = "imuniza_sp_go_v1";
 
-    const DEFAULT_PRODUCTS = [
-      { id: "peq-350", name: "Frasco Pequeno (350 ml)", size: "Pequeno", revenda: 35.00, sugerida: 60.00, stock: 20, minStock: 5 },
-      { id: "med-500", name: "Frasco Médio (500 ml)", size: "Médio", revenda: 50.00, sugerida: 80.00, stock: 15, minStock: 5 },
-      { id: "grd-1000", name: "Frasco Grande (1 Litro)", size: "Grande", revenda: 80.00, sugerida: 120.00, stock: 10, minStock: 4 },
-      { id: "caixa-rato", name: "Caixa de ratos", size: "Insumo", revenda: 40.00, sugerida: 40.00, stock: 15, minStock: 4 },
-      { id: "iscas", name: "Iscas", size: "Insumo", revenda: 10.00, sugerida: 10.00, stock: 40, minStock: 10 }
-    ];
-
-    const SERVICE_PACKAGES = [
-      { id: "srv-casa-3q", title: "🏡 Casa 3Q", price: 350.00, detail: "Dedetização Geral • Residência 3 Quartos" },
-      { id: "srv-casa-2q", title: "🏡 Casa 2Q", price: 300.00, detail: "Dedetização Geral • Residência 2 Quartos" },
-      { id: "srv-apto-3q", title: "🏢 Apto 3Q", price: 250.00, detail: "Dedetização Geral • Apartamento 3 Quartos" },
-      { id: "srv-apto-2q", title: "🏢 Apto 2Q", price: 220.00, detail: "Dedetização Geral • Apartamento 2 Quartos" },
-      { id: "srv-kitnet", title: "🏠 Kitnet", price: 200.00, detail: "Dedetização Geral • Kitnet / Studio" }
-    ];
-
-    let state = loadState();
-    let priceMode = "sugerida";
-    let cart = [];
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : structuredClone(DEFAULT_PRODUCTS),
-            sales: Array.isArray(parsed.sales) ? parsed.sales : [],
-            expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
-          };
-        }
-      } catch (e) {}
-      return {
-        products: structuredClone(DEFAULT_PRODUCTS),
-        sales: [],
-        expenses: []
-      };
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function resetDemoData() {
-      if (!confirm("Deseja restaurar os produtos, estoques e zerar o histórico local?")) return;
-      state = {
-        products: structuredClone(DEFAULT_PRODUCTS),
-        sales: [],
-        expenses: []
-      };
-      cart = [];
-      saveState();
-      renderAll();
-    }
-
-    function fmtBRL(v) {
-      return (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    }
-
-    function switchView(view) {
-      const vVendas = document.getElementById("viewVendas");
-      const vGestao = document.getElementById("viewGestao");
-      const bVendas = document.getElementById("btnTelaVendas");
-      const bGestao = document.getElementById("btnTelaGestao");
-
-      if (view === "vendas") {
-        vVendas.classList.remove("hidden");
-        vGestao.classList.add("hidden");
-        bVendas.className = "px-3.5 py-2 rounded-lg text-sm font-bold transition flex items-center gap-2 btn-gold";
-        bGestao.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-[#1E242E] text-amber-200 border border-[#D4AF37]/30 hover:bg-[#272F3C]";
-      } else {
-        vVendas.classList.add("hidden");
-        vGestao.classList.remove("hidden");
-        bGestao.className = "px-3.5 py-2 rounded-lg text-sm font-bold transition flex items-center gap-2 btn-gold";
-        bVendas.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-[#1E242E] text-amber-200 border border-[#D4AF37]/30 hover:bg-[#272F3C]";
-      }
-      renderAll();
-    }
-
-    function setPriceMode(mode) {
-      priceMode = mode;
-      const tSug = document.getElementById("tabSugerida");
-      const tRev = document.getElementById("tabRevenda");
-      if (mode === "sugerida") {
-        tSug.className = "px-3 py-1.5 rounded-md font-bold bg-amber-500 text-gray-950 transition";
-        tRev.className = "px-3 py-1.5 rounded-md font-semibold text-gray-300 hover:text-white transition";
-      } else {
-        tRev.className = "px-3 py-1.5 rounded-md font-bold bg-[#14B8A6] text-gray-950 transition";
-        tSug.className = "px-3 py-1.5 rounded-md font-semibold text-gray-300 hover:text-white transition";
-      }
-      cart = cart.map(item => {
-        if (item.kind === "product") {
-          const prod = state.products.find(p => p.id === item.refId);
-          if (prod) {
-            return { ...item, unitPrice: mode === "revenda" ? prod.revenda : prod.sugerida };
-          }
-        }
-        return item;
-      });
-      renderProducts();
-      renderCart();
-    }
-
-    function getCartQtyForProduct(prodId) {
-      const found = cart.find(i => i.kind === "product" && i.refId === prodId);
-      return found ? found.qty : 0;
-    }
-
-    function addProductToCart(prodId) {
-      const prod = state.products.find(p => p.id === prodId);
-      if (!prod) return;
-      const inCart = getCartQtyForProduct(prodId);
-      if (inCart + 1 > prod.stock) {
-        alert(`Estoque insuficiente para "${prod.name}". Disponível: ${prod.stock}`);
-        return;
-      }
-      const price = priceMode === "revenda" ? prod.revenda : prod.sugerida;
-      const existing = cart.find(i => i.kind === "product" && i.refId === prodId);
-      if (existing) {
-        existing.qty += 1;
-        existing.unitPrice = price;
-      } else {
-        cart.push({
-          uid: "prod-" + prod.id,
-          kind: "product",
-          refId: prod.id,
-          name: `${prod.name} (${prod.size})`,
-          qty: 1,
-          unitPrice: price
-        });
-      }
-      renderCart();
-    }
-
-    function addServiceToCart(srvId) {
-      const srv = SERVICE_PACKAGES.find(s => s.id === srvId);
-      if (!srv) return;
-      const existing = cart.find(i => i.kind === "service" && i.refId === srv.id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          uid: "srv-" + srv.id,
-          kind: "service",
-          refId: srv.id,
-          name: `${srv.title} — Dedetização Geral`,
-          qty: 1,
-          unitPrice: srv.price
-        });
-      }
-      renderCart();
-    }
-
-    function updateCartQty(uid, delta) {
-      const idx = cart.findIndex(i => i.uid === uid);
-      if (idx === -1) return;
-      const item = cart[idx];
-      const nextQty = item.qty + delta;
-      if (nextQty <= 0) {
-        cart.splice(idx, 1);
-      } else {
-        if (item.kind === "product") {
-          const prod = state.products.find(p => p.id === item.refId);
-          if (prod && nextQty > prod.stock) {
-            alert(`Limite de estoque atingido (${prod.stock} un.).`);
-            return;
-          }
-        }
-        item.qty = nextQty;
-      }
-      renderCart();
-    }
-
-    function clearCart() {
-      cart = [];
-      renderCart();
-    }
-
-    function finalizeSale() {
-      if (!cart.length) {
-        alert("Adicione ao menos um produto ou serviço antes de finalizar.");
-        return;
-      }
-
-      for (const item of cart) {
-        if (item.kind === "product") {
-          const prod = state.products.find(p => p.id === item.refId);
-          if (!prod || prod.stock < item.qty) {
-            alert(`Estoque insuficiente para ${item.name}.`);
-            return;
-          }
-        }
-      }
-
-      for (const item of cart) {
-        if (item.kind === "product") {
-          const prod = state.products.find(p => p.id === item.refId);
-          if (prod) {
-            prod.stock = Math.max(0, prod.stock - item.qty);
-          }
-        }
-      }
-
-      const total = cart.reduce((acc, i) => acc + i.qty * i.unitPrice, 0);
-      const client = (document.getElementById("saleClient").value || "").trim() || "Cliente Avulso";
-      const payment = document.getElementById("salePayment").value;
-      const subjectEval = document.getElementById("saleSubjectEval").checked;
-      const now = new Date();
-
-      const saleRecord = {
-        id: "VD-" + now.getTime().toString().slice(-6),
-        date: now.toLocaleString("pt-BR"),
-        client,
-        payment,
-        priceMode,
-        subjectEval,
-        items: structuredClone(cart),
-        total
-      };
-
-      state.sales.unshift(saleRecord);
-      saveState();
-      cart = [];
-      document.getElementById("saleClient").value = "";
-      document.getElementById("saleSubjectEval").checked = false;
-
-      renderAll();
-      openReceipt(saleRecord);
-    }
-
-    function openReceipt(sale) {
-      const lines = [
-        "====================================",
-        "       IMUNIZA SP GO — AMBIENTES",
-        '      "NÓS TEMOS A SOLUÇÃO"',
-        "====================================",
-        `Comprovante: ${sale.id}`,
-        `Data/Hora:   ${sale.date}`,
-        `Cliente:     ${sale.client}`,
-        `Pagamento:   ${sale.payment}`,
-        ...(sale.subjectEval ? ["🔍 ATENÇÃO: Valor sujeito à avaliação"] : []),
-        "------------------------------------",
-        ...sale.items.map(i => `${i.qty}x ${i.name}
-   ${fmtBRL(i.unitPrice)} un. = ${fmtBRL(i.qty * i.unitPrice)}`),
-        "------------------------------------",
-        `TOTAL: ${fmtBRL(sale.total)}`,
-        "====================================",
-        "🛡️ GARANTIA TOTAL:",
-        "✅ Reaplicação gratuita em 15 dias caso",
-        "   haja necessidade ou 100% estornado",
-        "   se não ficar satisfeito.",
-        "🐾 Produto seguro para pets.",
-        "===================================="
+      const DEFAULT_PRODUCTS = [
+        { id: "peq-350", name: "Frasco Pequeno (350 ml)", size: "Pequeno", revenda: 35.00, sugerida: 60.00, stock: 20, minStock: 5 },
+        { id: "med-500", name: "Frasco Médio (500 ml)", size: "Médio", revenda: 50.00, sugerida: 80.00, stock: 15, minStock: 5 },
+        { id: "grd-1000", name: "Frasco Grande (1 Litro)", size: "Grande", revenda: 80.00, sugerida: 120.00, stock: 10, minStock: 4 },
+        { id: "caixa-rato", name: "Caixa de ratos", size: "Insumo", revenda: 40.00, sugerida: 40.00, stock: 15, minStock: 4 },
+        { id: "iscas", name: "Iscas", size: "Insumo", revenda: 10.00, sugerida: 10.00, stock: 40, minStock: 10 }
       ];
-      const txt = lines.join("
-");
-      document.getElementById("receiptText").textContent = txt;
-      document.getElementById("printArea").innerHTML = `<pre style="font-family:monospace;font-size:13px;white-space:pre-wrap;">${txt}</pre>`;
-      document.getElementById("receiptModal").classList.remove("hidden");
-    }
 
-    function closeReceiptModal() {
-      document.getElementById("receiptModal").classList.add("hidden");
-    }
+      const SERVICE_PACKAGES = [
+        { id: "srv-casa-3q", title: "Casa 3Q", price: 350.00, detail: "Dedetização Geral • Residência 3 Quartos" },
+        { id: "srv-casa-2q", title: "Casa 2Q", price: 300.00, detail: "Dedetização Geral • Residência 2 Quartos" },
+        { id: "srv-apto-3q", title: "Apto 3Q", price: 250.00, detail: "Dedetização Geral • Apartamento 3 Quartos" },
+        { id: "srv-apto-2q", title: "Apto 2Q", price: 220.00, detail: "Dedetização Geral • Apartamento 2 Quartos" },
+        { id: "srv-kitnet", title: "Kitnet", price: 200.00, detail: "Dedetização Geral • Kitnet / Studio" }
+      ];
 
-    function copyReceiptWhatsApp() {
-      const txt = document.getElementById("receiptText").textContent;
-      navigator.clipboard.writeText(txt).then(() => {
-        alert("Comprovante copiado para a área de transferência! Cole no WhatsApp.");
-      }).catch(() => {
-        alert("Selecione o texto do comprovante para copiar.");
-      });
-    }
+      let memoryFallbackState = null;
+      let toastTimer = null;
+      let priceMode = "sugerida";
+      let cart = [];
 
-    function openLogoModal() {
-      document.getElementById("logoModal").classList.remove("hidden");
-    }
-
-    function closeLogoModal() {
-      document.getElementById("logoModal").classList.add("hidden");
-    }
-
-    function adjustStock(prodId, delta) {
-      const prod = state.products.find(p => p.id === prodId);
-      if (!prod) return;
-      prod.stock = Math.max(0, prod.stock + delta);
-      saveState();
-      renderAll();
-    }
-
-    function addNewProduct(e) {
-      e.preventDefault();
-      const name = document.getElementById("newProdName").value.trim();
-      const size = document.getElementById("newProdSize").value;
-      const stock = parseInt(document.getElementById("newProdStock").value, 10) || 0;
-      const revenda = parseFloat(document.getElementById("newProdRevenda").value) || 0;
-      const sugerida = parseFloat(document.getElementById("newProdSugerida").value) || 0;
-      if (!name) return;
-
-      state.products.push({
-        id: "prod-" + Date.now(),
-        name,
-        size,
-        stock,
-        minStock: 4,
-        revenda,
-        sugerida
-      });
-      saveState();
-      e.target.reset();
-      renderAll();
-    }
-
-    function addExpense(e, category) {
-      e.preventDefault();
-      const descEl = category === "insumo" ? document.getElementById("insumoDesc") : document.getElementById("graficaDesc");
-      const priceEl = category === "insumo" ? document.getElementById("insumoPrice") : document.getElementById("graficaPrice");
-      const notesEl = category === "insumo" ? document.getElementById("insumoNotes") : document.getElementById("graficaNotes");
-
-      const desc = descEl.value.trim();
-      const amount = parseFloat(priceEl.value) || 0;
-      const notes = notesEl.value.trim();
-      if (!desc || amount <= 0) return;
-
-      state.expenses.unshift({
-        id: "exp-" + Date.now(),
-        category,
-        date: new Date().toLocaleString("pt-BR"),
-        desc,
-        notes,
-        amount
-      });
-      saveState();
-      e.target.reset();
-      renderAll();
-    }
-
-    function deleteExpense(id) {
-      state.expenses = state.expenses.filter(x => x.id !== id);
-      saveState();
-      renderAll();
-    }
-
-    function renderLiveStockStrip() {
-      const strip = document.getElementById("liveStockStrip");
-      strip.innerHTML = state.products.map(p => {
-        const low = p.stock <= (p.minStock || 4);
-        const badgeClass = p.stock === 0
-          ? "bg-rose-500/20 text-rose-300 border-rose-500/40"
-          : low
-          ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
-          : "bg-[#0F766E]/25 text-[#5EEAD4] border-[#14B8A6]/35";
-        return `
-          <div class="rounded-xl bg-[#171B22] border ${low ? "border-amber-500/40" : "border-gray-800"} p-2.5 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-white truncate">${p.name}</div>
-              <div class="text-[11px] text-gray-400">${p.size}</div>
-            </div>
-            <span class="px-2 py-1 rounded-lg text-xs font-black border ${badgeClass} whitespace-nowrap">
-              ${p.stock} un.
-            </span>
-          </div>
-        `;
-      }).join("");
-
-      const totalVendas = state.sales.reduce((acc, s) => acc + s.total, 0);
-      document.getElementById("kpiVendasHoje").textContent = fmtBRL(totalVendas);
-      document.getElementById("kpiQtdVendas").textContent = state.sales.length;
-    }
-
-    function renderProducts() {
-      const grid = document.getElementById("productCardsGrid");
-      grid.innerHTML = state.products.map(p => {
-        const activePrice = priceMode === "revenda" ? p.revenda : p.sugerida;
-        const outOfStock = p.stock <= 0;
-        return `
-          <div class="rounded-xl bg-[#171B22] border border-gray-800 hover:border-[#D4AF37]/50 p-3.5 flex flex-col justify-between gap-3 transition">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#0B0D10] text-amber-300 border border-[#D4AF37]/25 font-bold">
-                  ${p.size}
-                </span>
-                <h3 class="text-sm font-extrabold text-white mt-1">${p.name}</h3>
-                <p class="text-[11px] text-gray-400">
-                  Revenda: ${fmtBRL(p.revenda)} • Sugerida: ${fmtBRL(p.sugerida)}
-                </p>
-              </div>
-              <span class="text-xs font-bold ${outOfStock ? "text-rose-400" : "text-[#5EEAD4]"} whitespace-nowrap">
-                Est: ${p.stock}
-              </span>
-            </div>
-
-            <div class="flex items-center justify-between pt-1">
-              <span class="text-base font-black text-amber-400">${fmtBRL(activePrice)}</span>
-              <button
-                onclick="addProductToCart('${p.id}')"
-                ${outOfStock ? "disabled" : ""}
-                class="px-3 py-1.5 rounded-lg text-xs font-bold ${outOfStock ? "bg-gray-800 text-gray-500 cursor-not-allowed" : "btn-gold"}">
-                <i class="fa-solid fa-cart-plus mr-1"></i> ${outOfStock ? "Sem estoque" : "Vender / Abater"}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderServices() {
-      const grid = document.getElementById("servicePackagesGrid");
-      grid.innerHTML = SERVICE_PACKAGES.map(s => `
-        <button
-          onclick="addServiceToCart('${s.id}')"
-          class="text-left rounded-xl bg-[#171B22] hover:bg-[#1E242E] border border-[#0F766E]/45 hover:border-[#14B8A6] p-3 transition flex flex-col justify-between gap-2">
-          <div>
-            <div class="text-sm font-extrabold text-white">${s.title}</div>
-            <div class="text-[11px] text-gray-400 mt-0.5">${s.detail}</div>
-          </div>
-          <div class="flex items-center justify-between pt-1">
-            <span class="text-sm font-black text-[#2DD4BF]">${fmtBRL(s.price)}</span>
-            <span class="text-[11px] font-bold text-amber-300">+ Lançar</span>
-          </div>
-        </button>
-      `).join("");
-    }
-
-    function renderCart() {
-      const container = document.getElementById("cartItemsContainer");
-      document.getElementById("cartModeLabel").textContent = priceMode === "revenda" ? "Revenda / Consignação" : "Venda Sugerida";
-
-      if (!cart.length) {
-        container.innerHTML = `
-          <div class="text-center py-8 text-gray-500 text-xs border border-dashed border-gray-800 rounded-xl">
-            Nenhum item adicionado ainda.<br/>Selecione um produto ou pacote de serviço ao lado.
-          </div>
-        `;
-        document.getElementById("cartTotalValue").textContent = fmtBRL(0);
-        return;
+      function cloneDefaultProducts() {
+        return DEFAULT_PRODUCTS.map(p => ({ ...p }));
       }
 
-      container.innerHTML = cart.map(item => `
-        <div class="flex items-center justify-between gap-2 bg-[#171B22] border border-gray-800 rounded-xl px-3 py-2">
-          <div class="min-w-0">
-            <div class="text-xs font-bold text-white truncate">${item.name}</div>
-            <div class="text-[11px] text-gray-400">${item.qty}x ${fmtBRL(item.unitPrice)} = <strong class="text-amber-300">${fmtBRL(item.qty * item.unitPrice)}</strong></div>
-          </div>
-          <div class="flex items-center gap-1 flex-shrink-0">
-            <button onclick="updateCartQty('${item.uid}', -1)" class="w-6 h-6 rounded bg-[#0B0D10] text-gray-300 hover:text-white text-xs font-bold">-</button>
-            <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
-            <button onclick="updateCartQty('${item.uid}', 1)" class="w-6 h-6 rounded bg-[#0B0D10] text-gray-300 hover:text-white text-xs font-bold">+</button>
-          </div>
-        </div>
-      `).join("");
-
-      const total = cart.reduce((acc, i) => acc + i.qty * i.unitPrice, 0);
-      document.getElementById("cartTotalValue").textContent = fmtBRL(total);
-    }
-
-    function renderRecentSales() {
-      const el = document.getElementById("recentSalesList");
-      if (!state.sales.length) {
-        el.innerHTML = `<div class="text-gray-500 py-2">Nenhuma venda registrada ainda.</div>`;
-        return;
+      function showToast(msg, isError = false) {
+        const el = document.getElementById("statusToast");
+        if (!el) return;
+        el.textContent = msg;
+        el.className = isError ? "toast-box error no-print" : "toast-box no-print";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add("hidden");
+        }, 3200);
       }
-      el.innerHTML = state.sales.slice(0, 5).map(s => `
-        <div class="flex items-center justify-between bg-[#171B22] rounded-lg px-2.5 py-2 border border-gray-800/80">
-          <div class="min-w-0">
-            <div class="font-bold text-white truncate">${s.id} • ${s.client}</div>
-            <div class="text-[10px] text-gray-400">${s.date} • ${s.payment}${s.subjectEval ? " • 🔍 Avaliação" : ""}</div>
-          </div>
-          <div class="flex items-center gap-2 flex-shrink-0">
-            <span class="font-extrabold text-emerald-400">${fmtBRL(s.total)}</span>
-            <button onclick='openReceipt(${JSON.stringify(s).replace(/'/g, "&apos;")})' title="Ver recibo" class="text-amber-300 hover:text-amber-200">
-              <i class="fa-solid fa-receipt"></i>
-            </button>
-          </div>
-        </div>
-      `).join("");
-    }
 
-    function renderGestao() {
-      const faturamento = state.sales.reduce((acc, s) => acc + s.total, 0);
-      const totalInsumos = state.expenses.filter(e => e.category === "insumo").reduce((acc, e) => acc + e.amount, 0);
-      const totalGrafica = state.expenses.filter(e => e.category === "grafica").reduce((acc, e) => acc + e.amount, 0);
-      const saldo = faturamento - totalInsumos - totalGrafica;
+      function loadState() {
+        const fallback = {
+          products: cloneDefaultProducts(),
+          sales: [],
+          expenses: []
+        };
+        try {
+          if (window.localStorage) {
+            const raw = window.localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              return {
+                products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : cloneDefaultProducts(),
+                sales: Array.isArray(parsed.sales) ? parsed.sales : [],
+                expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+              };
+            }
+          }
+        } catch (e) {
+          showToast("Armazenamento local restrito: usando memória da sessão.", true);
+        }
+        return memoryFallbackState ? {
+          products: memoryFallbackState.products.map(p => ({ ...p })),
+          sales: [...memoryFallbackState.sales],
+          expenses: [...memoryFallbackState.expenses]
+        } : fallback;
+      }
 
-      document.getElementById("repFaturamento").textContent = fmtBRL(faturamento);
-      document.getElementById("repInsumos").textContent = fmtBRL(totalInsumos);
-      document.getElementById("repGrafica").textContent = fmtBRL(totalGrafica);
-      const saldoEl = document.getElementById("repSaldo");
-      saldoEl.textContent = fmtBRL(saldo);
-      saldoEl.className = `text-xl font-black mt-1 ${saldo >= 0 ? "text-emerald-400" : "text-rose-400"}`;
+      function saveState() {
+        memoryFallbackState = {
+          products: state.products.map(p => ({ ...p })),
+          sales: [...state.sales],
+          expenses: [...state.expenses]
+        };
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          }
+        } catch (e) {
+          showToast("Não foi possível gravar no localStorage; dados mantidos na sessão.", true);
+        }
+      }
 
-      document.getElementById("stockManagementTable").innerHTML = `
-        <table class="w-full text-xs text-left border-collapse">
-          <thead>
-            <tr class="border-b border-gray-800 text-gray-400">
-              <th class="py-2 pr-2">Produto</th>
-              <th class="py-2 px-2">Tipo</th>
-              <th class="py-2 px-2">Revenda</th>
-              <th class="py-2 px-2">Sugerida</th>
-              <th class="py-2 px-2">Estoque</th>
-              <th class="py-2 pl-2 text-right">Ajuste</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${state.products.map(p => `
-              <tr class="border-b border-gray-800/60">
-                <td class="py-2 pr-2 font-bold text-white">${p.name}</td>
-                <td class="py-2 px-2 text-amber-300">${p.size}</td>
-                <td class="py-2 px-2">${fmtBRL(p.revenda)}</td>
-                <td class="py-2 px-2">${fmtBRL(p.sugerida)}</td>
-                <td class="py-2 px-2 font-black ${p.stock <= (p.minStock || 4) ? "text-amber-400" : "text-emerald-400"}">${p.stock}</td>
-                <td class="py-2 pl-2 text-right whitespace-nowrap">
-                  <button onclick="adjustStock('${p.id}', -1)" class="px-2 py-0.5 rounded bg-gray-800 hover:bg-gray-700 font-bold">-</button>
-                  <button onclick="adjustStock('${p.id}', 1)" class="px-2 py-0.5 rounded bg-gray-800 hover:bg-gray-700 font-bold ml-1">+</button>
-                  <button onclick="adjustStock('${p.id}', 10)" class="px-2 py-0.5 rounded bg-[#0F766E]/40 text-[#5EEAD4] font-bold ml-1">+10</button>
-                </td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
+      let state = loadState();
 
-      const renderExpList = (cat, targetId) => {
-        const items = state.expenses.filter(e => e.category === cat);
-        const el = document.getElementById(targetId);
-        if (!items.length) {
-          el.innerHTML = `<div class="text-gray-500 text-xs py-2">Nenhum lançamento registrado nesta categoria.</div>`;
+      function fmtBRL(v) {
+        return (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function switchView(view) {
+        const vVendas = document.getElementById("viewVendas");
+        const vGestao = document.getElementById("viewGestao");
+        const bVendas = document.getElementById("btnTelaVendas");
+        const bGestao = document.getElementById("btnTelaGestao");
+
+        if (view === "vendas") {
+          vVendas.classList.remove("hidden");
+          vGestao.classList.add("hidden");
+          bVendas.className = "nav-btn btn-gold";
+          bGestao.className = "nav-btn btn-secondary";
+        } else {
+          vVendas.classList.add("hidden");
+          vGestao.classList.remove("hidden");
+          bGestao.className = "nav-btn btn-gold";
+          bVendas.className = "nav-btn btn-secondary";
+        }
+        renderAll();
+      }
+
+      function setPriceMode(mode) {
+        priceMode = mode;
+        const tSug = document.getElementById("tabSugerida");
+        const tRev = document.getElementById("tabRevenda");
+        if (mode === "sugerida") {
+          tSug.className = "mode-btn active-amber";
+          tRev.className = "mode-btn";
+        } else {
+          tRev.className = "mode-btn active-teal";
+          tSug.className = "mode-btn";
+        }
+        cart = cart.map(item => {
+          if (item.kind === "product") {
+            const prod = state.products.find(p => p.id === item.refId);
+            if (prod) {
+              return { ...item, unitPrice: mode === "revenda" ? prod.revenda : prod.sugerida };
+            }
+          }
+          return item;
+        });
+        renderProducts();
+        renderCart();
+        showToast(mode === "revenda" ? "Tabela Revenda / Consignação ativada." : "Tabela Venda Sugerida ativada.");
+      }
+
+      function getCartQtyForProduct(prodId) {
+        const found = cart.find(i => i.kind === "product" && i.refId === prodId);
+        return found ? found.qty : 0;
+      }
+
+      function addProductToCart(prodId) {
+        const prod = state.products.find(p => p.id === prodId);
+        if (!prod) return;
+        const inCart = getCartQtyForProduct(prodId);
+        if (inCart + 1 > prod.stock) {
+          showToast(`Estoque insuficiente para "${prod.name}". Disponível: ${prod.stock}`, true);
           return;
         }
-        el.innerHTML = items.map(e => `
-          <div class="flex items-center justify-between gap-2 bg-[#171B22] border border-gray-800 rounded-lg px-3 py-2">
-            <div class="min-w-0">
-              <div class="font-bold text-white truncate">${e.desc}</div>
-              <div class="text-[10px] text-gray-400">${e.date}${e.notes ? " • " + e.notes : ""}</div>
+        const price = priceMode === "revenda" ? prod.revenda : prod.sugerida;
+        const existing = cart.find(i => i.kind === "product" && i.refId === prodId);
+        if (existing) {
+          existing.qty += 1;
+          existing.unitPrice = price;
+        } else {
+          cart.push({
+            uid: "prod-" + prod.id,
+            kind: "product",
+            refId: prod.id,
+            name: `${prod.name} (${prod.size})`,
+            qty: 1,
+            unitPrice: price
+          });
+        }
+        renderCart();
+        showToast(`Adicionado ao resumo: ${prod.name}`);
+      }
+
+      function addServiceToCart(srvId) {
+        const srv = SERVICE_PACKAGES.find(s => s.id === srvId);
+        if (!srv) return;
+        const existing = cart.find(i => i.kind === "service" && i.refId === srv.id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            uid: "srv-" + srv.id,
+            kind: "service",
+            refId: srv.id,
+            name: `${srv.title} — Dedetização Geral`,
+            qty: 1,
+            unitPrice: srv.price
+          });
+        }
+        renderCart();
+        showToast(`Serviço adicionado ao resumo: ${srv.title}`);
+      }
+
+      function updateCartQty(uid, delta) {
+        const idx = cart.findIndex(i => i.uid === uid);
+        if (idx === -1) return;
+        const item = cart[idx];
+        const nextQty = item.qty + delta;
+        if (nextQty <= 0) {
+          cart.splice(idx, 1);
+        } else {
+          if (item.kind === "product") {
+            const prod = state.products.find(p => p.id === item.refId);
+            if (prod && nextQty > prod.stock) {
+              showToast(`Limite de estoque atingido (${prod.stock} un.).`, true);
+              return;
+            }
+          }
+          item.qty = nextQty;
+        }
+        renderCart();
+      }
+
+      function clearCart() {
+        cart = [];
+        renderCart();
+        showToast("Resumo limpo.");
+      }
+
+      function finalizeSale() {
+        if (!cart.length) {
+          showToast("Adicione ao menos um produto ou serviço antes de finalizar.", true);
+          return;
+        }
+
+        for (const item of cart) {
+          if (item.kind === "product") {
+            const prod = state.products.find(p => p.id === item.refId);
+            if (!prod || prod.stock < item.qty) {
+              showToast(`Estoque insuficiente para ${item.name}.`, true);
+              return;
+            }
+          }
+        }
+
+        for (const item of cart) {
+          if (item.kind === "product") {
+            const prod = state.products.find(p => p.id === item.refId);
+            if (prod) {
+              prod.stock = Math.max(0, prod.stock - item.qty);
+            }
+          }
+        }
+
+        const total = cart.reduce((acc, i) => acc + i.qty * i.unitPrice, 0);
+        const clientInput = document.getElementById("saleClient");
+        const paymentSelect = document.getElementById("salePayment");
+        const evalCheckbox = document.getElementById("saleSubjectEval");
+
+        const client = (clientInput && clientInput.value ? clientInput.value : "").trim() || "Cliente Avulso";
+        const payment = paymentSelect ? paymentSelect.value : "PIX";
+        const subjectEval = !!(evalCheckbox && evalCheckbox.checked);
+        const now = new Date();
+
+        const saleRecord = {
+          id: "VD-" + now.getTime().toString().slice(-6),
+          date: now.toLocaleString("pt-BR"),
+          client,
+          payment,
+          priceMode,
+          subjectEval,
+          items: cart.map(i => ({ ...i })),
+          total
+        };
+
+        state.sales.unshift(saleRecord);
+        saveState();
+        cart = [];
+        if (clientInput) clientInput.value = "";
+        if (evalCheckbox) evalCheckbox.checked = false;
+
+        renderAll();
+        openReceipt(saleRecord);
+        showToast(`Lançamento ${saleRecord.id} concluído!`);
+      }
+
+      function openReceipt(sale) {
+        if (!sale) return;
+        const lines = [
+          "====================================",
+          "       IMUNIZA SP GO — AMBIENTES",
+          '      "NÓS TEMOS A SOLUÇÃO"',
+          "====================================",
+          `Comprovante: ${sale.id}`,
+          `Data/Hora:   ${sale.date}`,
+          `Cliente:     ${sale.client}`,
+          `Pagamento:   ${sale.payment}`,
+          ...(sale.subjectEval ? ["ATENÇÃO: Valor sujeito à avaliação"] : []),
+          "------------------------------------",
+          ...(sale.items || []).map(i => `${i.qty}x ${i.name}\n   ${fmtBRL(i.unitPrice)} un. = ${fmtBRL(i.qty * i.unitPrice)}`),
+          "------------------------------------",
+          `TOTAL: ${fmtBRL(sale.total)}`,
+          "====================================",
+          "GARANTIA TOTAL:",
+          "Reaplicação gratuita em 15 dias caso",
+          "haja necessidade ou 100% estornado",
+          "se não ficar satisfeito.",
+          "Produto seguro para pets.",
+          "===================================="
+        ];
+        const txt = lines.join("\n");
+        document.getElementById("receiptText").textContent = txt;
+        document.getElementById("printArea").innerHTML = `<pre style="font-family:monospace;font-size:13px;white-space:pre-wrap;">${escapeHtml(txt)}</pre>`;
+        document.getElementById("receiptModal").classList.remove("hidden");
+      }
+
+      function closeReceiptModal() {
+        document.getElementById("receiptModal").classList.add("hidden");
+      }
+
+      function copyReceiptWhatsApp() {
+        const txt = document.getElementById("receiptText").textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => {
+            showToast("Comprovante copiado para a área de transferência!");
+          }).catch(() => {
+            showToast("Selecione o texto do recibo para copiar.", true);
+          });
+        }
+      }
+
+      function openLogoModal() {
+        document.getElementById("logoModal").classList.remove("hidden");
+      }
+
+      function closeLogoModal() {
+        document.getElementById("logoModal").classList.add("hidden");
+      }
+
+      function adjustStock(prodId, delta) {
+        const prod = state.products.find(p => p.id === prodId);
+        if (!prod) return;
+        prod.stock = Math.max(0, prod.stock + delta);
+        saveState();
+        renderAll();
+        showToast(`Estoque de ${prod.name}: ${prod.stock} un.`);
+      }
+
+      function handleNewProductSubmit(e) {
+        e.preventDefault();
+        const name = document.getElementById("newProdName").value.trim();
+        const size = document.getElementById("newProdSize").value;
+        const stock = parseInt(document.getElementById("newProdStock").value, 10) || 0;
+        const revenda = parseFloat(document.getElementById("newProdRevenda").value) || 0;
+        const sugerida = parseFloat(document.getElementById("newProdSugerida").value) || 0;
+        if (!name) return;
+
+        state.products.push({
+          id: "prod-" + Date.now(),
+          name,
+          size,
+          stock,
+          minStock: 4,
+          revenda,
+          sugerida
+        });
+        saveState();
+        e.target.reset();
+        renderAll();
+        showToast(`Produto "${name}" cadastrado no estoque!`);
+      }
+
+      function handleExpenseSubmit(e, category) {
+        e.preventDefault();
+        const descEl = category === "insumo" ? document.getElementById("insumoDesc") : document.getElementById("graficaDesc");
+        const priceEl = category === "insumo" ? document.getElementById("insumoPrice") : document.getElementById("graficaPrice");
+        const notesEl = category === "insumo" ? document.getElementById("insumoNotes") : document.getElementById("graficaNotes");
+
+        const desc = descEl.value.trim();
+        const amount = parseFloat(priceEl.value) || 0;
+        const notes = notesEl.value.trim();
+        if (!desc || amount <= 0) return;
+
+        state.expenses.unshift({
+          id: "exp-" + Date.now(),
+          category,
+          date: new Date().toLocaleString("pt-BR"),
+          desc,
+          notes,
+          amount
+        });
+        saveState();
+        e.target.reset();
+        renderAll();
+        showToast(category === "insumo" ? `Insumo "${desc}" lançado!` : `Gasto gráfico "${desc}" lançado!`);
+      }
+
+      function deleteExpense(id) {
+        state.expenses = state.expenses.filter(x => x.id !== id);
+        saveState();
+        renderAll();
+        showToast("Lançamento removido.");
+      }
+
+      function renderLiveStockStrip() {
+        const strip = document.getElementById("liveStockStrip");
+        strip.innerHTML = state.products.map(p => {
+          const low = p.stock <= (p.minStock || 4);
+          const pillClass = p.stock === 0 ? "stock-pill zero" : low ? "stock-pill low" : "stock-pill";
+          return `
+            <div class="stock-chip ${low ? "low" : ""}">
+              <div>
+                <div class="stock-chip-name">${escapeHtml(p.name)}</div>
+                <div class="stock-chip-sub">${escapeHtml(p.size)}</div>
+              </div>
+              <span class="${pillClass}">${p.stock} un.</span>
             </div>
-            <div class="flex items-center gap-2.5 flex-shrink-0">
-              <span class="font-extrabold text-amber-300">${fmtBRL(e.amount)}</span>
-              <button onclick="deleteExpense('${e.id}')" class="text-rose-400 hover:text-rose-300" title="Excluir">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
+          `;
+        }).join("");
+
+        const totalVendas = state.sales.reduce((acc, s) => acc + s.total, 0);
+        document.getElementById("kpiVendasHoje").textContent = fmtBRL(totalVendas);
+        document.getElementById("kpiQtdVendas").textContent = state.sales.length;
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById("productCardsGrid");
+        grid.innerHTML = state.products.map(p => {
+          const activePrice = priceMode === "revenda" ? p.revenda : p.sugerida;
+          const outOfStock = p.stock <= 0;
+          return `
+            <div class="product-card">
+              <div class="prod-top">
+                <div>
+                  <span class="size-tag">${escapeHtml(p.size)}</span>
+                  <h3 class="prod-name">${escapeHtml(p.name)}</h3>
+                  <div class="prod-prices">Revenda: ${fmtBRL(p.revenda)} • Sugerida: ${fmtBRL(p.sugerida)}</div>
+                </div>
+                <span class="prod-stock ${outOfStock ? "zero" : ""}">Est: ${p.stock}</span>
+              </div>
+
+              <div class="prod-bottom">
+                <span class="prod-active-price">${fmtBRL(activePrice)}</span>
+                <button
+                  type="button"
+                  class="btn-gold btn-add-prod"
+                  data-action="add-product"
+                  data-id="${escapeHtml(p.id)}"
+                  ${outOfStock ? "disabled" : ""}>
+                  ${outOfStock ? "Sem estoque" : "Vender / Abater"}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderServices() {
+        const grid = document.getElementById("servicePackagesGrid");
+        grid.innerHTML = SERVICE_PACKAGES.map(s => `
+          <button
+            type="button"
+            class="service-card"
+            data-action="add-service"
+            data-id="${escapeHtml(s.id)}">
+            <div>
+              <div class="service-title">${escapeHtml(s.title)}</div>
+              <div class="service-detail">${escapeHtml(s.detail)}</div>
+            </div>
+            <div class="service-footer">
+              <span class="service-price">${fmtBRL(s.price)}</span>
+              <span class="service-cta">+ Lançar</span>
+            </div>
+          </button>
+        `).join("");
+      }
+
+      function renderCart() {
+        const container = document.getElementById("cartItemsContainer");
+        document.getElementById("cartModeLabel").textContent = priceMode === "revenda" ? "Revenda / Consignação" : "Venda Sugerida";
+
+        if (!cart.length) {
+          container.innerHTML = `
+            <div class="cart-empty">
+              Nenhum item adicionado ainda.<br/>Selecione um produto ou pacote de serviço ao lado.
+            </div>
+          `;
+          document.getElementById("cartTotalValue").textContent = fmtBRL(0);
+          return;
+        }
+
+        container.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <div>
+              <div class="cart-item-name">${escapeHtml(item.name)}</div>
+              <div class="cart-item-sub">${item.qty}x ${fmtBRL(item.unitPrice)} = <strong style="color:#FCD34D;">${fmtBRL(item.qty * item.unitPrice)}</strong></div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" data-action="cart-qty" data-uid="${escapeHtml(item.uid)}" data-delta="-1">-</button>
+              <span class="qty-num">${item.qty}</span>
+              <button type="button" class="qty-btn" data-action="cart-qty" data-uid="${escapeHtml(item.uid)}" data-delta="1">+</button>
             </div>
           </div>
         `).join("");
-      };
-      renderExpList("insumo", "insumosList");
-      renderExpList("grafica", "graficaList");
 
-      const repEl = document.getElementById("salesReportTable");
-      if (!state.sales.length) {
-        repEl.innerHTML = `<div class="text-gray-500 text-xs py-3">Nenhuma venda ou serviço lançado até o momento.</div>`;
-        return;
+        const total = cart.reduce((acc, i) => acc + i.qty * i.unitPrice, 0);
+        document.getElementById("cartTotalValue").textContent = fmtBRL(total);
       }
-      repEl.innerHTML = `
-        <table class="w-full text-xs text-left border-collapse">
-          <thead>
-            <tr class="border-b border-gray-800 text-gray-400">
-              <th class="py-2 pr-2">ID / Data</th>
-              <th class="py-2 px-2">Cliente</th>
-              <th class="py-2 px-2">Itens / Serviços</th>
-              <th class="py-2 px-2">Pagamento</th>
-              <th class="py-2 pl-2 text-right">Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${state.sales.map(s => `
-              <tr class="border-b border-gray-800/60">
-                <td class="py-2 pr-2 whitespace-nowrap">
-                  <div class="font-bold text-amber-300">${s.id}</div>
-                  <div class="text-[10px] text-gray-400">${s.date}</div>
-                </td>
-                <td class="py-2 px-2 font-semibold text-white">${s.client}${s.subjectEval ? " <span class='text-amber-400'>🔍</span>" : ""}</td>
-                <td class="py-2 px-2 text-gray-300">${s.items.map(i => `${i.qty}x ${i.name}`).join(", ")}</td>
-                <td class="py-2 px-2 text-gray-300">${s.payment}</td>
-                <td class="py-2 pl-2 text-right font-black text-emerald-400 whitespace-nowrap">${fmtBRL(s.total)}</td>
+
+      function renderRecentSales() {
+        const el = document.getElementById("recentSalesList");
+        if (!state.sales.length) {
+          el.innerHTML = `<div style="color:#6B7280;padding:4px 0;">Nenhuma venda registrada ainda.</div>`;
+          return;
+        }
+        el.innerHTML = state.sales.slice(0, 5).map(s => `
+          <div class="recent-item">
+            <div>
+              <div style="font-weight:700;color:#FFFFFF;">${escapeHtml(s.id)} • ${escapeHtml(s.client)}</div>
+              <div style="font-size:10px;color:#9CA3AF;">${escapeHtml(s.date)} • ${escapeHtml(s.payment)}${s.subjectEval ? " • Avaliação" : ""}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong class="kpi-val-green">${fmtBRL(s.total)}</strong>
+              <button type="button" class="link-btn" style="color:#FCD34D;text-decoration:none;font-weight:700;" data-action="open-receipt" data-sale-id="${escapeHtml(s.id)}">Recibo</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function renderGestao() {
+        const faturamento = state.sales.reduce((acc, s) => acc + s.total, 0);
+        const totalInsumos = state.expenses.filter(e => e.category === "insumo").reduce((acc, e) => acc + e.amount, 0);
+        const totalGrafica = state.expenses.filter(e => e.category === "grafica").reduce((acc, e) => acc + e.amount, 0);
+        const saldo = faturamento - totalInsumos - totalGrafica;
+
+        document.getElementById("repFaturamento").textContent = fmtBRL(faturamento);
+        document.getElementById("repInsumos").textContent = fmtBRL(totalInsumos);
+        document.getElementById("repGrafica").textContent = fmtBRL(totalGrafica);
+        const saldoEl = document.getElementById("repSaldo");
+        saldoEl.textContent = fmtBRL(saldo);
+        saldoEl.className = saldo >= 0 ? "kpi-card-val kpi-val-green" : "kpi-card-val";
+        if (saldo < 0) saldoEl.style.color = "#FB7185";
+        else saldoEl.style.color = "";
+
+        document.getElementById("stockManagementTable").innerHTML = `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Tipo</th>
+                <th>Revenda</th>
+                <th>Sugerida</th>
+                <th>Estoque</th>
+                <th style="text-align:right;">Ajuste</th>
               </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-    }
+            </thead>
+            <tbody>
+              ${state.products.map(p => `
+                <tr>
+                  <td style="font-weight:700;color:#FFFFFF;">${escapeHtml(p.name)}</td>
+                  <td style="color:#FCD34D;">${escapeHtml(p.size)}</td>
+                  <td>${fmtBRL(p.revenda)}</td>
+                  <td>${fmtBRL(p.sugerida)}</td>
+                  <td style="font-weight:900;color:${p.stock <= (p.minStock || 4) ? "#FBBF24" : "#34D399"};">${p.stock}</td>
+                  <td style="text-align:right;white-space:nowrap;">
+                    <button type="button" class="adj-btn" data-action="adjust-stock" data-id="${escapeHtml(p.id)}" data-delta="-1">-</button>
+                    <button type="button" class="adj-btn" data-action="adjust-stock" data-id="${escapeHtml(p.id)}" data-delta="1">+</button>
+                    <button type="button" class="adj-btn" style="color:#5EEAD4;" data-action="adjust-stock" data-id="${escapeHtml(p.id)}" data-delta="10">+10</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
 
-    function exportCSV() {
-      const rows = [["Tipo", "ID/Data", "Descricao/Cliente", "Detalhes", "Valor"]];
-      state.sales.forEach(s => {
-        rows.push(["Venda/Servico", `${s.id} - ${s.date}`, s.client, s.items.map(i => `${i.qty}x ${i.name}`).join(" | "), s.total.toFixed(2).replace(".", ",")]);
+        const renderExpList = (cat, targetId) => {
+          const items = state.expenses.filter(e => e.category === cat);
+          const el = document.getElementById(targetId);
+          if (!items.length) {
+            el.innerHTML = `<div style="color:#6B7280;padding:4px 0;">Nenhum lançamento registrado nesta categoria.</div>`;
+            return;
+          }
+          el.innerHTML = items.map(e => `
+            <div class="exp-row">
+              <div>
+                <div style="font-weight:700;color:#FFFFFF;">${escapeHtml(e.desc)}</div>
+                <div style="font-size:10px;color:#9CA3AF;">${escapeHtml(e.date)}${e.notes ? " • " + escapeHtml(e.notes) : ""}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <strong class="kpi-val-amber">${fmtBRL(e.amount)}</strong>
+                <button type="button" class="del-btn" data-action="delete-expense" data-id="${escapeHtml(e.id)}">Excluir</button>
+              </div>
+            </div>
+          `).join("");
+        };
+        renderExpList("insumo", "insumosList");
+        renderExpList("grafica", "graficaList");
+
+        const repEl = document.getElementById("salesReportTable");
+        if (!state.sales.length) {
+          repEl.innerHTML = `<div style="color:#6B7280;padding:6px 0;">Nenhuma venda ou serviço lançado até o momento.</div>`;
+          return;
+        }
+        repEl.innerHTML = `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID / Data</th>
+                <th>Cliente</th>
+                <th>Itens / Serviços</th>
+                <th>Pagamento</th>
+                <th style="text-align:right;">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.sales.map(s => `
+                <tr>
+                  <td style="white-space:nowrap;">
+                    <div style="font-weight:700;color:#FCD34D;">${escapeHtml(s.id)}</div>
+                    <div style="font-size:10px;color:#9CA3AF;">${escapeHtml(s.date)}</div>
+                  </td>
+                  <td style="font-weight:700;color:#FFFFFF;">${escapeHtml(s.client)}${s.subjectEval ? " (Avaliação)" : ""}</td>
+                  <td style="color:#D1D5DB;">${escapeHtml((s.items || []).map(i => `${i.qty}x ${i.name}`).join(", "))}</td>
+                  <td style="color:#D1D5DB;">${escapeHtml(s.payment)}</td>
+                  <td style="text-align:right;font-weight:900;color:#34D399;white-space:nowrap;">${fmtBRL(s.total)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      function exportCSV() {
+        const rows = [["Tipo", "ID/Data", "Descricao/Cliente", "Detalhes", "Valor"]];
+        state.sales.forEach(s => {
+          rows.push(["Venda/Servico", `${s.id} - ${s.date}`, s.client, (s.items || []).map(i => `${i.qty}x ${i.name}`).join(" | "), s.total.toFixed(2).replace(".", ",")]);
+        });
+        state.expenses.forEach(e => {
+          rows.push([e.category === "insumo" ? "Materia-Prima/Insumo" : "Gastos Grafica", e.date, e.desc, e.notes || "", (-e.amount).toFixed(2).replace(".", ",")]);
+        });
+        const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
+        const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "imuniza_sp_go_relatorio.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Relatório CSV exportado.");
+      }
+
+      function renderAll() {
+        renderLiveStockStrip();
+        renderProducts();
+        renderServices();
+        renderCart();
+        renderRecentSales();
+        renderGestao();
+      }
+
+      document.addEventListener("click", function (ev) {
+        const card = document.getElementById("logoModalCard");
+        const logoModal = document.getElementById("logoModal");
+        if (logoModal && !logoModal.classList.contains("hidden") && ev.target === logoModal && (!card || !card.contains(ev.target))) {
+          closeLogoModal();
+          return;
+        }
+
+        const btn = ev.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+
+        if (action === "open-logo") {
+          openLogoModal();
+        } else if (action === "close-logo") {
+          closeLogoModal();
+        } else if (action === "switch-view") {
+          switchView(btn.getAttribute("data-view") || "vendas");
+        } else if (action === "set-price-mode") {
+          setPriceMode(btn.getAttribute("data-mode") || "sugerida");
+        } else if (action === "add-product") {
+          addProductToCart(btn.getAttribute("data-id"));
+        } else if (action === "add-service") {
+          addServiceToCart(btn.getAttribute("data-id"));
+        } else if (action === "cart-qty") {
+          updateCartQty(btn.getAttribute("data-uid"), parseInt(btn.getAttribute("data-delta"), 10) || 0);
+        } else if (action === "clear-cart") {
+          clearCart();
+        } else if (action === "finalize-sale") {
+          finalizeSale();
+        } else if (action === "open-receipt") {
+          const saleId = btn.getAttribute("data-sale-id");
+          const found = state.sales.find(x => x.id === saleId);
+          if (found) openReceipt(found);
+        } else if (action === "close-receipt") {
+          closeReceiptModal();
+        } else if (action === "copy-receipt") {
+          copyReceiptWhatsApp();
+        } else if (action === "adjust-stock") {
+          adjustStock(btn.getAttribute("data-id"), parseInt(btn.getAttribute("data-delta"), 10) || 0);
+        } else if (action === "delete-expense") {
+          deleteExpense(btn.getAttribute("data-id"));
+        } else if (action === "reset-demo") {
+          if (!confirm("Deseja restaurar os produtos, estoques e zerar o histórico local?")) return;
+          state = {
+            products: cloneDefaultProducts(),
+            sales: [],
+            expenses: []
+          };
+          cart = [];
+          saveState();
+          renderAll();
+          showToast("Dados restaurados para o padrão inicial.");
+        } else if (action === "export-csv") {
+          exportCSV();
+        } else if (action === "print-doc") {
+          window.print();
+        }
       });
-      state.expenses.forEach(e => {
-        rows.push([e.category === "insumo" ? "Materia-Prima/Insumo" : "Gastos Grafica", e.date, e.desc, e.notes || "", (-e.amount).toFixed(2).replace(".", ",")]);
-      });
-      const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("
-");
-      const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "imuniza_sp_go_relatorio.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
 
-    function renderAll() {
-      renderLiveStockStrip();
-      renderProducts();
-      renderServices();
-      renderCart();
-      renderRecentSales();
-      renderGestao();
-    }
+      const formNewProduct = document.getElementById("formNewProduct");
+      if (formNewProduct) {
+        formNewProduct.addEventListener("submit", handleNewProductSubmit);
+      }
 
-    renderAll();
+      const formInsumo = document.getElementById("formInsumo");
+      if (formInsumo) {
+        formInsumo.addEventListener("submit", function (e) {
+          handleExpenseSubmit(e, "insumo");
+        });
+      }
+
+      const formGrafica = document.getElementById("formGrafica");
+      if (formGrafica) {
+        formGrafica.addEventListener("submit", function (e) {
+          handleExpenseSubmit(e, "grafica");
+        });
+      }
+
+      renderAll();
+    })();
   </script>
 </body>
 </html>
